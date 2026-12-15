@@ -24,3 +24,4 @@ Hand Landmarker 模型沿用原网站本地文件，模型说明 https://ai.goog
 手势引擎和模型以 Gzip 无损压缩（engine.bin 和 hand.bin），加载时在本机解压。
 fflate 的 gunzipSync 作为旧版浏览器解压后备，MIT 许可见 hands/inflate.js。
 本站修改了 vision.js，停用使用统计上报。
+烟花夜景照片 · 用户提供
