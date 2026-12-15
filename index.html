@@ -6,9 +6,14 @@
   <meta name="theme-color" content="#040812">
   <meta name="description" content="一封写给寿星的生日信，与一座实时渲染的中文 3D 生日奇境：三层星尘蛋糕、五支蜡烛、悬浮照片墙、手写信与摄像头手势互动。">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <title>生日奇境 — 写给你的生日来信</title>
-  <script type="module" crossorigin src="./assets/index-C4LL1l2z.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D0BGpHJD.css">
+  <title>方言晦于心的生日 · 初雪奇境</title>
+  
+  <link rel="stylesheet" href="./assets/index-D0BGpHJD.css">
+
+
+  <link rel="stylesheet" href="./starlight.css">
+  <script defer src="./expedition.js"></script>
+  <script defer src="./arrival.js"></script>
 </head>
 <body class="letter-open cinema-mode" data-mood="aurora">
   <div class="fallback-scene" aria-hidden="true">
@@ -41,15 +46,18 @@
       <div class="letter-halo" aria-hidden="true"><i class="halo-rays"></i><i class="halo-glow"></i></div>
       <div id="envelope-sparks" class="envelope-sparks" aria-hidden="true"></div>
       <header class="letter-intro">
-        <p class="letter-intro-kicker">HAPPY BIRTHDAY · FOR MY DEAREST · <span id="cover-year">2026</span></p>
-        <p class="letter-intro-script">Happy Birthday</p>
-        <p class="letter-intro-sub">
-          <span id="cover-to">TO · 最亲爱的宝贝</span>
-          <i aria-hidden="true">✦</i>
-          <span id="cover-date">12 · 25</span>
-        </p>
-        <button id="cover-open" class="cover-open-btn" type="button"><span id="cover-open-label">拆开这份礼物</span> <b aria-hidden="true">✦</b></button>
-      </header>
+  <div class="date-line"><span id="cover-year">2026</span><i>✧</i><span id="cover-date">2026 · 12 · 16</span></div>
+  <p class="letter-intro-script">Happy Birthday</p>
+  <h1 id="cover-to">方言晦于心，生日快乐</h1>
+  <button id="orb" aria-label="轻触水晶球，直接进入奇境">
+    <picture><source media="(max-width:760px)" srcset="winter/snowglobe-m.webp"><img src="winter/snowglobe.webp" alt="雪林与烛光里的生日蛋糕水晶球" fetchpriority="high"></picture>
+    <span class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  </button>
+  <div class="invitation"><button id="cover-open" type="button"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M3 6l9 7 9-7"/></svg><span id="cover-open-label">拆开生日信</span></button>
+  <button id="skip-to-world" type="button">直接进入奇境 <span>→</span></button></div>
+  <span id="warming" role="status"></span>
+  <a id="alt-world" hidden href="./snow.html">打开轻量版贺卡</a>
+</header>
       <div class="letter-stage">
         <div id="letter-envelope" class="letter-envelope" role="button" tabindex="0" aria-label="轻触火漆印，拆开写给你的生日信">
           <div class="envelope-shadow" aria-hidden="true"></div>
@@ -111,7 +119,7 @@
               </svg>
             </div>
             <div class="envelope-address">
-              <strong id="envelope-name">致 · 最亲爱的宝贝</strong>
+              <strong id="envelope-name">致 · 方言晦于心</strong>
               <span>轻触火漆印 · 有一份礼物只属于你</span>
             </div>
           </div>
@@ -146,14 +154,8 @@
             <p class="letter-kicker" id="letter-kicker">FOR MY DEAREST · HAPPY BIRTHDAY · 2026</p>
             <h2 id="letter-heading">见字如面</h2>
             <svg class="letter-flourish" viewBox="0 0 240 18" aria-hidden="true"><path d="M6 11 C46 2 78 16 120 9 S196 2 234 10"/><path d="M112 9 l8 -6 l8 6 l-8 6 Z"/></svg>
-            <p class="letter-salutation" id="letter-salutation">亲爱的 小满：</p>
-            <div class="letter-body" id="letter-body">
-              <p>今天是你来到这个世界的日子。每年的这一天，我都想认真地、郑重地对你说一句：生日快乐。</p>
-              <p>我记得你笑起来眼睛会弯，记得你说过想在冬天看一场很大的雪，也记得你把每一件小事都过得很认真。这些细碎的瞬间，是我一年里最好的收藏。</p>
-              <p>蛋糕有三层，是我偷偷练习了很久才堆起来的。最上面那层留给愿望，中间那层留给今年所有的辛苦，最下面那层，留给我们一起过的每一个普通日子。</p>
-              <p>蜡烛点上以后，先别急着吹。把想说的话在心里过一遍，然后一口气吹灭——据说这样，愿望会走得更快一点。</p>
-              <p class="letter-love-line">往后的日子，愿你被爱包围，也愿你有力气去爱。愿你想去的地方都能抵达，想见的人都能见到。生日快乐，我最想偏心的人。</p>
-            </div>
+            <p class="letter-salutation" id="letter-salutation">亲爱的 方言晦于心：</p>
+            <div class="letter-body" id="letter-body"><p>方言晦于心，默契存于峡谷。</p></div>
             <div class="letter-wish-box">
               <label for="letter-wish-input" id="letter-wish-label">✦ 许一个生日愿望吧（进入时会变成天灯飞上夜空）</label>
               <input id="letter-wish-input" type="text" maxlength="36" placeholder="写一个生日愿望，让星光替你带上去…" autocomplete="off">
@@ -165,8 +167,8 @@
               </div>
             </div>
             <div class="letter-sign">
-              <span id="letter-sign-name">永远偏心你的 阿澈</span>
-              <small id="letter-sign-date">2026 年 12 月 25 日 · 生日夜</small>
+              <span id="letter-sign-name">你的死党</span>
+              <small id="letter-sign-date">2026 年 12 月 16 日 · 生日夜</small>
             </div>
             <div class="letter-actions">
               <button id="letter-enter" class="letter-enter" type="button">
@@ -219,7 +221,7 @@
 
     <!-- 右上角生日日期行：独立于沉浸模式 HUD，始终可见 -->
     <p id="bday-countdown" class="bday-countdown bday-countdown--fixed glass" aria-label="生日倒计时">
-      <span id="bday-date">2026.12.25</span>
+      <span id="bday-date">2026.12.16</span>
       <i aria-hidden="true">✦</i>
       <strong id="bday-days">就是今天</strong>
     </p>
@@ -228,8 +230,8 @@
     <header class="top-spatial-bar ui-reveal">
       <div class="brand-pill">
         <div class="brand-text">
-          <p class="brand-eyebrow">BIRTHDAY ATELIER · MMXXVI</p>
-          <h1>生日<em>奇境</em></h1>
+          <p class="brand-eyebrow">WINTER NIGHTS · MMXXVI</p>
+          <h1>初雪<em>奇境</em></h1>
           <span class="scene-state-row">
             <i class="state-pulse" aria-hidden="true"></i>
             <span id="scene-state">星尘蛋糕 · 实时渲染</span>
@@ -313,7 +315,7 @@
         <button type="button" data-sleigh-route="orbit" class="active"><b>1</b>星环之旅</button>
         <button type="button" data-sleigh-route="grand"><b>2</b>环游全景</button>
         <button type="button" data-sleigh-route="fair"><b>3</b>游乐园</button>
-        <button type="button" data-sleigh-route="album"><b>4</b>星空相册</button>
+        <button type="button" data-sleigh-route="album"><b>4</b>星空相册</button><button data-sleigh-route="tour"><b>5</b>初雪航线</button>
       </div>
       <div class="spell-mode-box" aria-label="秘术卷轴：选择终极技能">
         <div class="spell-mode-head"><span class="setting-label">秘术卷轴 · 终极技能</span><button id="spell-cast-btn" class="spell-cast-btn" type="button">施放 <kbd>X</kbd></button></div>
@@ -478,23 +480,23 @@
       <div class="bottom-rail-spacer" aria-hidden="true"></div>
 
       <nav class="cinema-dock glass" aria-label="电影镜头与魔法总控">
-        <div class="chapter-rail">
+        <button id="view-chooser" class="tour-btn" aria-expanded="false" aria-controls="view-chapters"><svg class="btn-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 16 2-6 6-2-2 6-6 2Z"/></svg><strong>镜头</strong></button><div class="chapter-rail" id="view-chapters" hidden>
           <button type="button" data-camera="panorama" class="active"><span>01</span>全景</button>
           <button type="button" data-camera="photos"><span>02</span>画廊</button>
           <button type="button" data-camera="heartwall"><span>♥</span>爱心墙</button>
           <button type="button" data-camera="train"><span>03</span>列车</button>
           <button type="button" data-camera="ferris"><span>04</span>摩天轮</button>
           <button type="button" data-camera="carousel"><span>05</span>木马</button>
-          <button type="button" data-camera="star"><span>06</span>星尖</button>
+          <button type="button" data-camera="star"><span>06</span>星尖</button><button data-camera="gazebo"><span>07</span>许愿亭</button><button data-camera="colonnade"><span>08</span>回廊</button>
         </div>
         <span class="dock-sep" aria-hidden="true"></span>
         <button id="explore-toggle" class="tour-btn explore-mode-btn" type="button" aria-pressed="false" aria-label="进入开放世界自由探索与战斗">
           <svg class="btn-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5.5" r="2.4"/><path d="M9.5 11.2 12 9.5l2.5 1.7 3.2-.6M12 9.5v5.2l-3.4 4.8M12 14.7l3.2 4.8M8.8 11.8 6.5 14.2"/></svg>
-          <strong>开放探索</strong>
+          <strong>探索</strong>
         </button>
-        <button id="grand-show-toggle" class="tour-btn grand-show-btn" type="button" aria-pressed="false" aria-label="播放 36 秒生日奇境盛典大秀（大拇指点赞手势也可直接开启）" title="点击或比出大拇指点赞手势开启盛典大秀">
+        <button id="flight-launch" class="tour-btn"><svg class="btn-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12 21 3l-5 18-5-7-8-2Zm8 2L21 3M5 16l-2 2m6 0-3 3"/></svg><strong>巡游</strong></button><button id="grand-show-toggle" class="tour-btn grand-show-btn" type="button" aria-pressed="false" aria-label="播放 36 秒生日奇境盛典大秀（大拇指点赞手势也可直接开启）" title="点击或比出大拇指点赞手势开启盛典大秀">
           <svg class="btn-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2.5 2.1 6.4 6.4 2.1-6.4 2.1-2.1 6.4-2.1-6.4-6.4-2.1 6.4-2.1L12 2.5Z"/></svg>
-          <strong>盛典大秀</strong>
+          <strong>盛典</strong>
         </button>
         <button id="tour-toggle" class="tour-btn" type="button" aria-pressed="false" aria-label="一键电影镜头巡礼">
           <svg class="btn-glyph" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.8 15.5 12 10 15.2V8.8Z"/></svg>
@@ -502,7 +504,7 @@
         </button>
         <button id="magic-drawer-toggle" class="magic-drawer-btn" type="button" aria-expanded="false" aria-controls="magic-dock">
           <svg class="btn-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.8 5.8l2.8 2.8M15.4 15.4l2.8 2.8M18.2 5.8l-2.8 2.8M8.6 15.4l-2.8 2.8"/></svg>
-          <strong>魔法手势</strong>
+          <strong>手势</strong>
         </button>
       </nav>
 
@@ -567,8 +569,8 @@
     </div>
     <nav id="photo-browse-controls" class="photo-browse-controls glass" aria-label="3D 悬浮画廊浏览控制" hidden>
       <div class="photo-wall-meta">
-        <span id="photo-wall-index">01 / 08</span>
-        <strong id="photo-wall-title">生日这天的你</strong>
+        <span id="photo-wall-index">01 / 14</span>
+        <strong id="photo-wall-title">一起打过 244 场</strong>
         <small id="photo-wall-desc">每一张，都是我想留住的你。</small>
       </div>
       <div id="photo-wall-dots" class="photo-wall-dots" aria-label="快速切换悬浮照片"></div>
@@ -589,8 +591,8 @@
         <p>收藏光、笑声，以及每一个生日愿望。</p>
         <div class="gallery-filters" aria-label="筛选照片">
           <button type="button" data-filter="all" class="active" aria-pressed="true">全部</button>
-          <button type="button" data-filter="day" aria-pressed="false">日常</button>
-          <button type="button" data-filter="trip" aria-pressed="false">旅行</button>
+          <button type="button" data-filter="day" aria-pressed="false">并肩</button>
+          <button type="button" data-filter="trip" aria-pressed="false">极光</button><button data-filter="snow" aria-pressed="false">初雪</button>
           <button type="button" data-filter="capture" aria-pressed="false">我的收藏 <span id="capture-count">0</span></button>
         </div>
         <input id="gallery-upload-input" type="file" accept="image/*" multiple hidden>
@@ -598,13 +600,13 @@
         <button id="gallery-capture" class="gallery-action" type="button"><span>收藏当前场景</span><b>＋</b></button>
       </div>
       <div class="gallery-scroll"><div id="gallery-grid" class="gallery-grid" aria-live="polite"></div></div>
-      <footer class="gallery-footer"><span>照片来自内容配置 · 场景收藏仅保留在当前标签页</span><span>3D 悬浮画廊中的相框可直接滚轮切换与点击放大</span></footer>
+      <footer class="gallery-footer"><span>收藏和上传仅在本次打开时保留</span><span>点开照片后，可再次轻点放大细看</span></footer>
       <div id="photo-viewer" class="photo-viewer" hidden>
         <button id="viewer-close" class="gallery-close" type="button" aria-label="关闭放大照片">×</button>
         <button id="photo-prev" class="viewer-arrow prev" type="button" aria-label="上一张照片">←</button>
         <figure class="viewer-figure">
           <div class="viewer-image-wrap"><img id="photo-full" alt=""></div>
-          <figcaption><div><p id="photo-kicker"></p><h3 id="photo-title"></h3><span id="photo-description"></span></div><div class="viewer-actions"><button id="viewer-slideshow" class="viewer-slideshow" type="button">自动放映 ▶</button><a id="photo-source" href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">摄影来源 · Pexels ↗</a><a id="photo-download" href="photos/new/0_IMG_7977.jpeg" download>下载照片 ↓</a></div></figcaption>
+          <figcaption><div><p id="photo-kicker"></p><h3 id="photo-title"></h3><span id="photo-description"></span></div><div class="viewer-actions"><button id="viewer-slideshow" class="viewer-slideshow" type="button">自动放映 ▶</button><a id="photo-source" href="https://www.pexels.com/" target="_blank" rel="noopener noreferrer">摄影来源 · Pexels ↗</a><a id="photo-download" href="photos/new/honor-of-kings.jpeg" download>下载照片 ↓</a></div></figcaption>
           <div id="viewer-filmstrip" class="viewer-filmstrip" aria-label="照片缩略图胶片条"></div>
         </figure>
         <button id="photo-next" class="viewer-arrow next" type="button" aria-label="下一张照片">→</button>
@@ -685,10 +687,26 @@
         <div class="sleigh-rings"><b id="sleigh-rings">0/7</b><small>星环</small></div>
         <div><b id="sleigh-gifts">0</b><small>投递礼物</small></div>
       </div>
-      <div class="sleigh-hud-keys"><span><kbd>鼠标</kbd>环顾</span><span><kbd>Shift</kbd>加速</span><span><kbd>空格</kbd>投下礼物</span><span><kbd>1-4</kbd>换航线</span><span><kbd>G</kbd>相册</span><span><kbd>V</kbd><em id="sleigh-view">座位视角</em></span><span><kbd>Esc</kbd>降落</span></div>
+      <div class="sleigh-hud-keys"><span><kbd>鼠标</kbd>环顾</span><span><kbd>Shift</kbd>加速</span><span><kbd>空格</kbd>投下礼物</span><span><kbd>1–5</kbd>换航线</span><span><kbd>G</kbd>相册</span><span><kbd>V</kbd><em id="sleigh-view">座位视角</em></span><span><kbd>Esc</kbd>降落</span></div>
     </section>
     <div id="sleigh-banner" class="sleigh-banner" aria-live="polite"></div>
     <div id="hud" aria-hidden="true"></div>
-  </main>
+  
+  <button id="stop-tracking" hidden>关闭摄像头 ×</button>
+  <button id="constellation" aria-controls="sky-chart" aria-expanded="false"><svg class="btn-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1C13.5 9 15 10.5 23 12 15 13.5 13.5 15 12 23 10.5 15 9 13.5 1 12 9 10.5 10.5 9 12 1Z"/></svg><span>并肩星图</span><b>0 / 4</b></button>
+  <section id="sky-chart" class="night-panel" hidden>
+    <button class="close-button" id="chart-close" aria-label="关闭星图">×</button>
+    <small>OUR CONSTELLATION · 12 / 16</small><h2>并肩星图</h2>
+    <p>选一站飞往那里，或在探索时走近它。集齐四枚雪印，抬头看我们的烟花。</p>
+    <div id="stops"></div><button id="replay-stars" hidden>再看一次星空烟花</button>
+  </section>
+  <div id="stamp" hidden><button id="stamp-pic" aria-label="看高清照片"><img alt=""></button><div><small></small><strong></strong><p></p></div><button id="stamp-next"></button><button id="stamp-close" aria-label="关闭">×</button></div>
+  <div id="sky-ending" hidden><span>我们的第 244 场</span><strong>下一局，还想和你并肩。</strong><button id="end-stars">回到奇境</button></div>
+  <div id="walk-controls">
+    <div id="joystick" role="group" aria-label="拖动摇杆移动"><i></i></div>
+    <div><button id="walk-jump">跳跃</button><button id="walk-act">互动</button></div>
+  </div>
+  <div id="air-controls"><button id="route-next">换航线</button><button id="fly-view">视角</button><button id="boost">加速</button><button id="deliver">投礼物</button><button id="land">降落</button></div>
+</main>
 </body>
 </html>

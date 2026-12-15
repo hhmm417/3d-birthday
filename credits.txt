@@ -1,0 +1,26 @@
+初雪来信 · 图片及软件说明
+
+游戏截图和六张极光照片沿用原站，游戏截图完全保留，极光图保留原始 JPEG。
+摄影素材按来源网站许可使用，版权归摄影师。网站内做了压缩、构图、调色及光效处理。
+Pexels · https://www.pexels.com/license/
+Unsplash · https://unsplash.com/license
+
+p4 · https://images.pexels.com/photos/730256/pexels-photo-730256.jpeg
+u3 · https://images.unsplash.com/photo-1477601263568-180e2c6d046e
+u11 · https://images.unsplash.com/photo-1510798831971-661eb04b3739
+p13 · https://images.pexels.com/photos/735987/pexels-photo-735987.jpeg
+p2 · https://images.pexels.com/photos/773594/pexels-photo-773594.jpeg
+u14 · https://images.unsplash.com/photo-1457269449834-928af64c684d
+p0 · https://images.pexels.com/photos/688660/pexels-photo-688660.jpeg
+
+雪林背景由 p2、星空与雪地合成。
+https://images.unsplash.com/photo-1475274047050-1d0c0975c63e
+https://images.unsplash.com/photo-1483664852095-d6cc6870702d
+
+封面水晶球、灯光及备用版配乐为本页制作，3D 世界沿用原站引擎和配乐。
+Great Vibes · SIL OFL 1.1，见 fonts/OFL-great-vibes.txt。
+MediaPipe Tasks Vision 1.4.0 · Google，Apache-2.0，见 hands/LICENSE 和 hands/NOTICE。
+Hand Landmarker 模型沿用原网站本地文件，模型说明 https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker
+手势引擎和模型以 Gzip 无损压缩（engine.bin 和 hand.bin），加载时在本机解压。
+fflate 的 gunzipSync 作为旧版浏览器解压后备，MIT 许可见 hands/inflate.js。
+本站修改了 vision.js，停用使用统计上报。

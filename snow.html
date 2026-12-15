@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob:">
+  <meta name="theme-color" content="#0c1631">
+  <meta name="description" content="方言晦于心，生日快乐。点一点水晶球，一起看雪、读信、许愿。">
+  <meta name="format-detection" content="telephone=no">
+  <title>初雪来信 · 方言晦于心，生日快乐</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="fonts/great-vibes.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/lite.css">
+  <script defer src="assets/lite-snow.js"></script>
+  <script defer src="assets/lite-app.js"></script>
+  <script defer src="assets/lite-gesture.js"></script>
+</head>
+<body>
+  <svg class="icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <g id="arm"><path d="M16 16V1M12 5l4 4 4-4M13.3 2.8 16 5.5l2.7-2.7M12.5 10 16 12l3.5-2"/></g>
+      <symbol id="flake" viewBox="0 0 32 32"><use href="#arm"/><use href="#arm" transform="rotate(60 16 16)"/><use href="#arm" transform="rotate(120 16 16)"/><use href="#arm" transform="rotate(180 16 16)"/><use href="#arm" transform="rotate(240 16 16)"/><use href="#arm" transform="rotate(300 16 16)"/></symbol>
+      <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14.5" rx="2.4"/><path d="m3 6 9 7 9-7M3.3 18l6.1-6.5m11.3 6.5-6.1-6.5"/><path d="M12 16c-7-4.1-2.5-7.5 0-5.3 2.5-2.2 7 1.2 0 5.3" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="album" viewBox="0 0 24 24"><path d="M5 6h-1c-1.1 0-1.5.6-1.5 1.5v12c0 1.2.6 1.8 1.8 1.8h12c1 0 1.6-.4 1.6-1.5V19"/><rect x="6" y="2.5" width="15.5" height="15.5" rx="2.4"/><path d="m6 15 4.1-4.4 3.2 2.7 3.6-4 4.6 5"/><circle cx="11" cy="7.5" r="1.25"/></symbol>
+      <symbol id="wish" viewBox="0 0 24 24"><path d="M9.3 3.2c.9 6.6 1.9 8.1 8 9.1-6.1.9-7.1 2.5-8 9.1-.9-6.6-2-8.2-8-9.1 6-1 7.1-2.5 8-9.1Z"/><path d="M18.5 1.5c.4 3.2 1.1 4.2 4 4.6-2.9.4-3.6 1.4-4 4.3-.5-2.9-1.2-3.9-4-4.3 2.8-.4 3.5-1.4 4-4.6ZM19.7 15.5v5m-2.5-2.5h5"/></symbol>
+      <symbol id="music" viewBox="0 0 24 24"><path d="M9 17.5V5l12-2.5v12M9 8.8l12-2.5"/><ellipse cx="5.9" cy="18.2" rx="3.1" ry="2.55" transform="rotate(-18 6 18)"/><ellipse cx="17.95" cy="15.3" rx="3.1" ry="2.55" transform="rotate(-18 18 15)"/></symbol>
+      <symbol id="hand" viewBox="0 0 24 24"><path d="M7.2 12V5.8a1.5 1.5 0 1 1 3 0v5.1-7.7a1.55 1.55 0 0 1 3.1 0v7.5-6.4a1.5 1.5 0 0 1 3 0v7.1-5a1.5 1.5 0 1 1 3 0v7.9c0 4.9-2.5 7.8-7 7.8-2.6 0-4.4-1.1-5.8-3.1l-4.1-6.5c-1-1.9.9-3.5 2.5-2L7.2 13Z"/></symbol>
+      <symbol id="touch" viewBox="0 0 24 24"><path d="M5 10a6.4 6.4 0 1 1 12-1.2M9.3 14.4V7a1.6 1.6 0 0 1 3.2 0v4l6 1c1.8.4 2.2 1.6 1.8 3.6l-1.5 6H10l-5.4-6.8c-1.1-1.8.6-3.4 2.1-2.4l2.6 2Z"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="left" viewBox="0 0 24 24"><path d="m15 4-8 8 8 8"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M14 6l6 6-6 6"/></symbol>
+      <symbol id="zoom" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7"/><path d="M10.5 7.5v6M7.5 10.5h6M16 16l5.5 5.5"/></symbol>
+      <symbol id="star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 0C13.2 9.5 14.5 10.8 24 12 14.5 13.2 13.2 14.5 12 24 10.8 14.5 9.5 13.2 0 12 9.5 10.8 10.8 9.5 12 0Z"/></symbol>
+    </defs>
+  </svg>
+  <div class="forest" aria-hidden="true"></div>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <main id="stage">
+    <header class="top">
+      <div class="brand"><svg><use href="#flake"/></svg>初雪来信</div>
+      <div class="switches">
+        <button id="audio" class="glass round" aria-pressed="false" aria-label="播放生日音乐" title="播放生日音乐">
+          <svg><use href="#music"/></svg><span class="bars"><i></i><i></i><i></i><i></i></span>
+        </button>
+        <button class="glass" id="gesture" aria-haspopup="dialog"><svg><use href="#hand"/></svg><span>手势互动</span></button>
+      </div>
+    </header>
+    <section class="greeting" aria-label="生日祝福">
+      <p class="date"><i></i><time datetime="2026-12-16">2026 <b>·</b> 12 <b>·</b> 16</time><i></i></p>
+      <h1>Happy Birthday</h1>
+      <p class="name"><svg><use href="#star"/></svg>方言晦于心，生日快乐<svg><use href="#star"/></svg></p>
+    </section>
+    <div class="display">
+      <div class="ground"></div>
+      <button id="globe" aria-label="轻触水晶球，让雪花飞舞" title="轻触水晶球，让雪花飞舞">
+        <img src="winter/snowglobe.webp" srcset="winter/snowglobe-m.webp 820w, winter/snowglobe.webp 1440w" sizes="(max-width: 640px) 96vw, 55vh" fetchpriority="high" alt="雪松和星光围着三层草莓生日蛋糕，五支蜡烛在水晶球里闪闪发亮" draggable="false">
+        <span class="flames" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sheen" aria-hidden="true"></span>
+      </button>
+    </div>
+    <footer class="dock">
+      <nav aria-label="生日礼物">
+        <button id="galleryButton" class="glass" aria-haspopup="dialog"><svg><use href="#album"/></svg>回忆相册</button>
+        <button id="letterButton" class="primary" aria-haspopup="dialog"><svg><use href="#mail"/></svg>拆开生日信</button>
+        <button id="wishButton" class="glass" aria-haspopup="dialog"><svg><use href="#wish"/></svg>许个愿吧</button>
+      </nav>
+      <button class="hint" id="tip"><svg><use href="#touch"/></svg><span>轻触水晶球，让雪花飞舞</span></button>
+    </footer>
+  </main>
+
+  <div id="veil" hidden>
+    <section id="letter" class="panel paper" role="dialog" aria-modal="true" aria-labelledby="letterTitle" hidden>
+      <button class="close round" data-close aria-label="收起生日信"><svg><use href="#close"/></svg></button>
+      <div class="paper-content scroll">
+        <div class="letterhead">
+          <div class="post"><svg><use href="#flake"/></svg><small>12.16</small></div>
+          <div><p class="eyebrow">A LETTER FOR YOU</p><h2 id="letterTitle">见字如面</h2></div>
+        </div>
+        <div class="ink">
+          <p>亲爱的 方言晦于心：</p>
+          <p>方言晦于心，默契存于峡谷。</p>
+          <p>认识你这 92 天，从初秋走到深冬，是我游戏时光里最快乐的记忆。从第一次匹配的拘谨，到如今 80 天的 7 级死党，你不仅是我的神仙队友，更是我生活里不可或缺的开心果。</p>
+          <p>12 月 16 日，祝你生日快乐！愿你在新的一岁里，无论游戏还是生活，都能收获满满的「胜利」。这个冬天有点冷，但和你在峡谷开黑的日子很暖。希望未来的每一个赛季，我们都能一起拿 MVP。</p>
+          <div class="signature">你的死党<time datetime="2026-12-16">2026 年 12 月 16 日 · 峡谷的夜里</time></div>
+        </div>
+        <div class="letter-actions"><button data-open="gallery"><svg><use href="#album"/></svg>看我们的回忆</button><button data-open="wishPanel">去许愿<svg><use href="#arrow"/></svg></button></div>
+      </div>
+    </section>
+
+    <section id="gallery" class="panel album-panel" role="dialog" aria-modal="true" aria-labelledby="galleryTitle" hidden>
+      <button class="close round" data-close aria-label="关闭回忆相册"><svg><use href="#close"/></svg></button>
+      <header class="album-head"><h2 id="galleryTitle">回忆相册</h2><span id="counter"></span></header>
+      <div class="album-main">
+        <button id="prev" class="round glass" aria-label="上一张"><svg><use href="#left"/></svg></button>
+        <button id="photoCard" aria-label="全屏查看照片"><img id="photo" alt="" draggable="false"><span class="zoomLabel"><svg><use href="#zoom"/></svg>放大</span></button>
+        <button id="next" class="round glass" aria-label="下一张"><svg class="flip"><use href="#left"/></svg></button>
+      </div>
+      <div class="caption" aria-live="polite"><h3 id="caption"></h3><p id="subtitle"></p></div>
+      <div class="film" aria-label="选择照片"></div>
+    </section>
+
+    <section id="wishPanel" class="panel wish-panel scroll" role="dialog" aria-modal="true" aria-labelledby="wishTitle" hidden>
+      <button class="close round" data-close aria-label="关闭许愿窗"><svg><use href="#close"/></svg></button>
+      <div class="lantern-art" aria-hidden="true"><i class="lantern"></i><i class="lantern"></i><i class="lantern"></i></div>
+      <p class="eyebrow">MAKE A WISH</p>
+      <h2 id="wishTitle">许个生日愿望</h2>
+      <p class="intro">把愿望交给天灯，也可以悄悄许在心里。</p>
+      <form id="wishForm">
+        <label class="wish-line"><input id="wishInput" aria-label="生日愿望，可留空" maxlength="36" placeholder="愿新的一岁……" autocomplete="off"><span id="length">0 / 36</span></label>
+        <div class="wishes">
+          <button type="button" data-wish="愿新的一岁，平安喜乐，万事胜意">平安喜乐</button>
+          <button type="button" data-wish="愿往后的每个赛季，我们都并肩作战">每个赛季</button>
+          <button type="button" data-wish="愿我们还能一起看很多很多场雪">一起看雪</button>
+        </div>
+        <button type="submit" class="primary"><svg><use href="#wish"/></svg>吹灭蜡烛，放飞心愿</button>
+      </form>
+    </section>
+
+    <section id="handsPanel" class="panel hands-panel scroll" role="dialog" aria-modal="true" aria-labelledby="handsTitle" hidden>
+      <button class="close round" data-close aria-label="关闭手势说明"><svg><use href="#close"/></svg></button>
+      <p class="eyebrow">SNOW MAGIC</p>
+      <h2 id="handsTitle">手势互动</h2>
+      <p class="intro">面对镜头，手势停留片刻。</p>
+      <dl>
+        <div><dt>张开手掌</dt><dd>让雪花飞舞</dd></div>
+        <div><dt>竖起拇指</dt><dd>拆开生日信</dd></div>
+        <div><dt>剪刀手</dt><dd>打开相册</dd></div>
+        <div><dt>左右挥手</dt><dd>翻看照片</dd></div>
+        <div><dt>捏合指尖</dt><dd>许愿或放飞天灯</dd></div>
+        <div><dt>握紧拳头</dt><dd>返回上一页</dd></div>
+      </dl>
+      <p id="cameraNote" role="status">画面只在本机识别。首次开启需加载约 10.5 MB，所有玩法都能用点击完成。</p>
+      <button id="enable" class="primary"><svg><use href="#hand"/></svg><span>开启摄像头</span></button>
+    </section>
+  </div>
+  <section id="zoomView" role="dialog" aria-modal="true" aria-label="查看大图" hidden>
+    <div id="zoomPort"><img id="large" draggable="false" alt=""></div>
+    <button id="zoomClose" class="round glass" aria-label="退出大图"><svg><use href="#close"/></svg></button>
+    <div class="zoomTools"><button aria-label="缩小" id="minus">−</button><button id="zoomRatio" aria-label="恢复原始大小">100%</button><button id="plus" aria-label="放大">＋</button></div>
+  </section>
+  <button id="cameraStatus" class="glass" hidden aria-label="关闭手势摄像头"><i></i><span>等待手势</span><svg><use href="#close"/></svg></button>
+  <video id="camera" muted autoplay playsinline webkit-playsinline x5-playsinline aria-hidden="true"></video>
+  <div id="celebration" hidden>
+    <div id="rising" aria-hidden="true"></div>
+    <div class="blessing" role="status"><p class="eyebrow">FOR YOU</p><strong id="blessingText"></strong><p>愿你所愿，皆有回音</p></div>
+    <button id="relight" class="glass">重新点亮蜡烛</button>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <noscript>方言晦于心，生日快乐！请启用 JavaScript 来拆信和许愿。</noscript>
+</body>
+</html>
