@@ -195,7 +195,7 @@
   let origin,swirlTimer,sprinkleTime=0;
   function snow(dir){
     if(celebrating||panel)return;
-    if(motion.matches){toast('方言晦于心，生日快乐！');return}
+    if(motion.matches){toast('万言晦于心，生日快乐！');return}
     globe.classList.remove('shake');
     void globe.offsetWidth;
     globe.classList.add('shake');
@@ -233,7 +233,7 @@
   });
   function wish(){
     if(celebrating)return;
-    const text=input.value.trim()||'方言晦于心，生日快乐';
+    const text=input.value.trim()||'万言晦于心，生日快乐';
     input.blur();closePanel(false);celebrating=true;
     $('celebration').hidden=false;document.body.classList.add('celebrating');
     $('blessingText').textContent=text;
